@@ -7,7 +7,7 @@ SQLite (`/app/data` volume'ida saqlanadi). Birinchi deploy'da baza va rasmlar
 ## 1. Coolify'da yangi resurs
 
 1. **+ New** → **Application**
-2. **Source**: *Public Repository* → `https://github.com/Murodbekkk/portfoliyo1`
+2. **Source**: *Public Repository* → `https://github.com/Maxov271/portfoliyo1`
 3. **Branch**: `main`
 4. **Build Pack**: **Dockerfile** (avtomatik aniqlanadi, `Dockerfile` repo ildizida)
 5. **Port**: `8000` (Dockerfile'da `EXPOSE 8000`)
