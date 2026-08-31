@@ -1,0 +1,33 @@
+{% load static %}
+<div class="left-sidebar">
+    <div class="sidebar-header d-flex align-items-center justify-content-between">
+        <a href="{% url 'home' %}" class="sidebar-logo">
+            {% if site.logo %}
+                <img src="{{ site.logo.url }}" alt="{{ site.brand_name }}">
+            {% else %}
+                <span class="brand-text">{{ site.brand_name }}</span>
+            {% endif %}
+        </a>
+        <span class="designation">{{ site.designation }}</span>
+    </div>
+    {% if main_info.photo %}
+        <img class="me" src="{{ main_info.photo.url }}" alt="{{ main_info.name|default:site.brand_name }}">
+    {% else %}
+        <img class="me" src="{% static 'images/me.jpg' %}" alt="{{ site.brand_name }}">
+    {% endif %}
+    <h2 class="email">{{ site.email }}</h2>
+    <h2 class="address">{{ site.location }}</h2>
+    <p class="copyright">{{ site.copyright_text }}</p>
+    <ul class="social-profile d-flex align-items-center flex-wrap justify-content-center">
+        {% for link in social_links %}
+        <li>
+            <a href="{{ link.url }}" target="_blank" rel="noopener" title="{{ link.get_app_display }}">
+                <i class="{{ link.icon_class }}"></i>
+            </a>
+        </li>
+        {% endfor %}
+    </ul>
+    <a href="{{ site.hire_me_url|default:'#contact' }}" class="theme-btn scroll-to">
+        <i class="las la-envelope"></i> {{ site.hire_me_label }}
+    </a>
+</div>

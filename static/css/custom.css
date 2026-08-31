@@ -1,0 +1,280 @@
+/* ------------------------------------------------------------------ */
+/*  Django integratsiyasi uchun qo'shimcha / moslashtirilgan uslublar   */
+/* ------------------------------------------------------------------ */
+
+/*
+ * Asl shablon GSAP ScrollSmoother ishlatgan va body balandligini JS bilan
+ * o'rnatgan. ScrollSmoother o'chirilgani uchun `body { height: 100vh }`
+ * qoldig'i sahifani "scroll" bo'lishiga to'sqinlik qiladi — uni tiklaymiz,
+ * shunda GSAP ScrollTrigger animatsiyalari to'g'ri ishlaydi.
+ */
+html, body { height: auto; min-height: 100%; }
+body { overflow-x: hidden; overflow-y: visible; }
+#smooth-wrapper, #smooth-content { overflow: visible; }
+
+/* ------------------------------------------------------------------ */
+/*  Scroll animatsiyalari (asl GSAP effektining CSS ekvivalenti)       */
+/*  `.js` klassi <html> ga darhol qo'shiladi; JS ishlamasa — bu        */
+/*  qoidalar qo'llanmaydi va kontent to'liq ko'rinib turadi.           */
+/* ------------------------------------------------------------------ */
+.js .scroll-animation {
+    opacity: 0;
+    transform: translateY(60px);
+    transition: opacity 1.1s cubic-bezier(0.16, 1, 0.3, 1),
+                transform 1.1s cubic-bezier(0.16, 1, 0.3, 1);
+    will-change: opacity, transform;
+}
+.js .scroll-animation[data-animation="fade_from_top"]   { transform: translateY(-60px); }
+.js .scroll-animation[data-animation="fade_from_left"]  { transform: translateX(-70px); }
+.js .scroll-animation[data-animation="fade_from_right"] { transform: translateX(70px); }
+.js .scroll-animation[data-animation="fade_in"]         { transform: none; }
+.js .scroll-animation[data-animation="rotate_up"]       { transform: translateY(60px) rotate(6deg); }
+.js .scroll-animation.in-view {
+    opacity: 1;
+    transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+    .js .scroll-animation { transition: opacity .01s; transform: none; }
+}
+
+/* Matnli logo (rasm yuklanmagan holat) */
+.left-sidebar .sidebar-logo .brand-text {
+    font-size: 26px;
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: -0.5px;
+    line-height: 1;
+    display: block;
+}
+.left-sidebar .sidebar-logo {
+    display: block;
+}
+
+/* Ko'nikma ikonkasi — Line Awesome bilan */
+.skills .skill .skill-inner .skill-icon {
+    font-size: 46px;
+    color: var(--primary_color);
+    display: block;
+    margin: 0 auto 24px auto;
+    line-height: 1;
+}
+
+/* Rezyume — bir davrdagi bir nechta yozuv orasidagi bo'shliq */
+.resume-area .resume-content .resume-timeline .item h2 + p {
+    margin-bottom: 22px;
+}
+
+/* Portfolio kartadagi rasm ustiga bosilganda kursor */
+.portfolio-items .portfolio-item .portfolio-item-inner a { display: block; height: 100%; }
+.portfolio-items .portfolio-item .portfolio-item-inner a img { cursor: zoom-in; }
+
+/* Portfolio — rasmsiz loyiha katakchasi */
+.portfolio-items .portfolio-item .portfolio-item-inner a.portfolio-noimg {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #262626, #1a1a1a);
+    color: #fff;
+    font-size: 22px;
+    font-weight: 300;
+    text-align: center;
+    padding: 30px;
+}
+
+/* Mijozlar — logosiz (matnli) yozuv */
+.clients-logos .client-text {
+    display: block;
+    color: #cfcfcf;
+    font-size: 15px;
+    font-weight: 500;
+    opacity: 0.5;
+    transition: .3s;
+    text-transform: lowercase;
+}
+.clients-logos .client-text:hover { opacity: 1; color: var(--primary_color); }
+
+/* Django xabarlari (messages) */
+.dj-messages {
+    max-width: 770px;
+    margin: 0 auto 30px auto;
+}
+.dj-messages .msg {
+    padding: 14px 20px;
+    border-radius: 10px;
+    margin-bottom: 10px;
+    font-size: 14px;
+    border: 1px solid #565656;
+    color: #fff;
+}
+.dj-messages .msg.success { border-color: var(--primary_color); }
+.dj-messages .msg.error { border-color: #fc4545; }
+
+/* Bo'sh holat */
+.empty-state {
+    border: 1px dashed #565656;
+    border-radius: 16px;
+    padding: 40px;
+    text-align: center;
+    color: #999;
+}
+
+/* ---------- Mobil menyu / sidebar tuzatishlari ---------- */
+@media (max-width: 1220px) {
+    /* "designation" matni hamburger tugmasi ostiga tushib qolmasin */
+    .drake-main .left-sidebar .sidebar-header { padding-right: 66px; }
+}
+@media (max-width: 767px) {
+    .responsive-sidebar-menu .sidebar-menu-inner .menu-wrap,
+    .responsive-sidebar-menu .sidebar-menu-inner .sidebar-social,
+    .responsive-sidebar-menu .sidebar-menu-inner .global-color-option {
+        width: 78%;
+    }
+    .responsive-sidebar-menu .sidebar-menu-inner .menu-wrap .menu li a span {
+        white-space: nowrap;
+    }
+}
+
+/* ---------- Ichki sahifalar (loyihalar / blog) ---------- */
+.inner-page > .left-sidebar,
+.inner-page .drake-main > #smooth-wrapper > #smooth-content > .left-sidebar {
+    display: none !important;
+}
+
+.inner-page .inner-page-wrap {
+    padding-top: 40px;
+    padding-bottom: 90px;
+}
+.inner-page .breadcrumb-area { padding: 44px 0 40px; }
+
+.breadcrumb-area .breadcrumb-content .breadcrumbs li:not(:last-child)::after {
+    content: '/';
+    margin-left: 10px;
+    color: #666;
+}
+
+/* Filtr paneli */
+.filter-bar {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 28px;
+}
+.filter-bar .search-input {
+    flex: 1;
+    min-width: 220px;
+    background: #262626;
+    border: 1px solid #565656;
+    border-radius: 30px;
+    padding: 12px 24px;
+    color: #fff;
+    font-size: 15px;
+}
+.filter-bar .search-input:focus { outline: none; border-color: var(--primary_color); }
+
+.chip-row { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 34px; }
+.chip {
+    display: inline-block;
+    padding: 7px 20px;
+    border-radius: 30px;
+    border: 1px solid #565656;
+    color: #cfcfcf;
+    font-size: 14px;
+    transition: .3s;
+}
+.chip:hover, .chip.active {
+    background: var(--primary_color);
+    border-color: var(--primary_color);
+    color: #000;
+}
+
+/* Loyihalar / blog to'ri (grid) */
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 30px;
+}
+.mini-card {
+    border: 1px solid #565656;
+    border-radius: 20px;
+    overflow: hidden;
+    transition: .3s;
+    display: flex;
+    flex-direction: column;
+}
+.mini-card:hover { border-color: var(--primary_color); }
+.mini-card .thumb { height: 210px; overflow: hidden; background: #262626; }
+.mini-card .thumb img { width: 100%; height: 100%; object-fit: cover; }
+.mini-card, .mini-card:hover { color: #999999; }
+.mini-card .body { padding: 24px; flex: 1; display: flex; flex-direction: column; }
+.mini-card .body h3 { font-size: 20px; color: #fff; font-weight: 400; margin-bottom: 10px; transition: .3s; }
+.mini-card:hover .body h3 { color: var(--primary_color); }
+.mini-card .body p { font-size: 14px; margin-bottom: 16px; color: #999999; }
+.mini-card .body .tag-row { margin-top: auto; display: flex; flex-wrap: wrap; gap: 8px; }
+.mini-card .body .tag {
+    font-size: 12px;
+    padding: 4px 12px;
+    border-radius: 20px;
+    border: 1px solid #565656;
+    color: #cfcfcf;
+    text-transform: uppercase;
+}
+.mini-card .body .card-meta { margin-top: auto; display: flex; justify-content: space-between; font-size: 13px; color: #888; text-transform: uppercase; }
+
+.pagination {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    margin-top: 50px;
+    color: #fff;
+}
+.pagination a { color: var(--primary_color); }
+.pagination .current { color: #999; font-size: 14px; }
+
+/* Teg / yorliq (umumiy) */
+.tag-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.tag {
+    display: inline-block;
+    font-size: 12px;
+    padding: 5px 14px;
+    border-radius: 20px;
+    border: 1px solid #565656;
+    color: #cfcfcf;
+    text-transform: uppercase;
+    letter-spacing: .3px;
+}
+
+.detail-cover {
+    width: 100%;
+    max-height: 460px;
+    object-fit: cover;
+    border-radius: 24px;
+    margin-bottom: 34px;
+}
+.prose p { margin-bottom: 18px; line-height: 1.9; color: #cfcfcf; }
+.prose { white-space: pre-line; }
+.detail-actions { display: flex; gap: 14px; flex-wrap: wrap; margin: 24px 0 36px; }
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 30px;
+    border-radius: 30px;
+    border: 2px solid #565656;
+    color: #fff;
+    transition: .3s;
+    font-size: 14px;
+    text-transform: uppercase;
+}
+.btn:hover { border-color: var(--primary_color); color: var(--primary_color); }
+.btn.btn-primary { background: var(--primary_color); border-color: var(--primary_color); color: #000; }
+.btn.btn-primary:hover { background: transparent; color: var(--primary_color); }
+
+.breadcrumb-link { color: var(--primary_color); display: inline-block; margin-bottom: 26px; font-size: 14px; text-transform: uppercase; }
+
+@media (max-width: 767px) {
+    .card-grid { grid-template-columns: 1fr; }
+}

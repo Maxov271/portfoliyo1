@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Loyihalar — {{ site.brand_name }}{% endblock %}
+{% block body_class %}inner-page{% endblock %}
+
+{% block content %}
+<section class="breadcrumb-area">
+    <div class="custom-container">
+        <div class="breadcrumb-content">
+            <h1>Loyihalar</h1>
+            <ul class="breadcrumbs">
+                <li><a href="{% url 'home' %}">Bosh sahifa</a></li>
+                <li>Loyihalar</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<section class="page-section">
+    <div class="custom-container inner-page-wrap">
+
+        <form class="filter-bar" method="get">
+            <input class="search-input" type="text" name="q" value="{{ query }}"
+                   placeholder="Loyiha nomi yoki tavsifi bo'yicha qidirish...">
+            {% if current_tech %}<input type="hidden" name="tech" value="{{ current_tech }}">{% endif %}
+            <button class="btn btn-primary" type="submit"><i class="las la-search"></i> Qidirish</button>
+        </form>
+
+        {% if technologies %}
+        <div class="chip-row">
+            <a class="chip {% if not current_tech %}active{% endif %}" href="?{% if query %}q={{ query|urlencode }}{% endif %}">Barchasi</a>
+            {% for tech in technologies %}
+            <a class="chip {% if current_tech == tech.slug %}active{% endif %}"
+               href="?tech={{ tech.slug }}{% if query %}&q={{ query|urlencode }}{% endif %}">{{ tech.name }}</a>
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        {% if projects %}
+        <div class="card-grid">
+            {% for project in projects %}
+            <a class="mini-card" href="{% url 'projects:detail' project.slug %}">
+                {% if project.image %}
+                <div class="thumb"><img src="{{ project.image.url }}" alt="{{ project.title }}"></div>
+                {% endif %}
+                <div class="body">
+                    <h3>{{ project.title }}</h3>
+                    <p>{{ project.description|truncatewords:18 }}</p>
+                    <div class="tag-row">
+                        {% for t in project.tech.all %}<span class="tag">{{ t.name }}</span>{% endfor %}
+                    </div>
+                </div>
+            </a>
+            {% endfor %}
+        </div>
+
+        {% if is_paginated %}
+        <div class="pagination">
+            {% if page_obj.has_previous %}
+            <a href="?page={{ page_obj.previous_page_number }}{% if query %}&q={{ query|urlencode }}{% endif %}{% if current_tech %}&tech={{ current_tech }}{% endif %}">&larr; Oldingi</a>
+            {% endif %}
+            <span class="current">{{ page_obj.number }} / {{ page_obj.paginator.num_pages }}</span>
+            {% if page_obj.has_next %}
+            <a href="?page={{ page_obj.next_page_number }}{% if query %}&q={{ query|urlencode }}{% endif %}{% if current_tech %}&tech={{ current_tech }}{% endif %}">Keyingi &rarr;</a>
+            {% endif %}
+        </div>
+        {% endif %}
+        {% else %}
+        <div class="empty-state">Hech qanday loyiha topilmadi.</div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

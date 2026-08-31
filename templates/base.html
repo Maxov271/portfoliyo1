@@ -1,0 +1,123 @@
+{% load static assets %}
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+    <script>document.documentElement.className += " js";</script>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}{{ site.meta_title }}{% endblock %}</title>
+    <meta name="description" content="{% block meta_description %}{{ site.meta_description }}{% endblock %}">
+    {% if site.favicon %}
+        <link rel="icon" href="{{ site.favicon.url }}">
+    {% else %}
+        <link rel="icon" type="image/png" href="{% static 'images/logo.png' %}">
+    {% endif %}
+
+    <!-- Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="https://maxst.icons8.com/vue-static/landings/line-awesome/line-awesome/1.3.0/css/line-awesome.min.css">
+    <link href="{% asset 'css/bootstrap.min.css' %}" rel="stylesheet">
+    <link rel="stylesheet" href="{% asset 'css/owl.carousel.min.css' %}">
+    <link rel="stylesheet" href="{% asset 'css/owl.theme.default.min.css' %}">
+    <link rel="stylesheet" href="{% asset 'css/animate.min.css' %}">
+    <link rel="stylesheet" href="{% asset 'css/smooth-scrollbar.css' %}">
+    <link rel="stylesheet" href="{% asset 'css/lightbox.min.css' %}">
+    <link rel="stylesheet" href="{% asset 'css/style.css' %}">
+    <link rel="stylesheet" href="{% asset 'css/responsive.css' %}">
+    <link rel="stylesheet" href="{% asset 'css/custom.css' %}">
+    <style>
+        :root { --primary_color: {{ site.primary_color|default:"#28e98c" }}; }
+    </style>
+    {% block extra_head %}{% endblock %}
+</head>
+
+<body class="home2-page {% block body_class %}{% endblock %}">
+
+    {% if site.show_background_video %}
+    <video class="body-overlay" muted autoplay loop playsinline>
+        <source src="{% if site.background_video %}{{ site.background_video.url }}{% else %}{% static 'images/video2.mp4' %}{% endif %}" type="video/mp4">
+    </video>
+    {% endif %}
+
+    <div class="page-loader">
+        <div class="bounceball"></div>
+    </div>
+
+    <span class="icon-menu">
+        <span class="bar"></span>
+        <span class="bar"></span>
+    </span>
+
+    {% if site.show_color_switcher %}
+    <div class="global-color">
+        <span class="setting-toggle">
+            <i class="las la-cog"></i>
+        </span>
+        <div class="inner">
+            <div class="overlay"></div>
+            <div class="global-color-option">
+                <span class="close-settings">
+                    <i class="las la-times"></i>
+                </span>
+                <h2>Sozlamalar</h2>
+                <div class="global-color-option-inner">
+                    <p>Ranglar</p>
+                    <div class="color-boxed">
+                        <a href="#" class="clr-active" onclick="color1(); return false;"></a>
+                        <a href="#" onclick="color2(); return false;"></a>
+                        <a href="#" onclick="color3(); return false;"></a>
+                        <a href="#" onclick="color4(); return false;"></a>
+                        <a href="#" onclick="color5(); return false;"></a>
+                        <a href="#" onclick="color6(); return false;"></a>
+                        <a href="#" onclick="color7(); return false;"></a>
+                        <a href="#" onclick="color8(); return false;"></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+
+    {% include "partials/_sidebar_menu.html" %}
+
+    <ul class="menu scroll-nav d-flex">
+        {% for s in nav_sections %}
+        <li>
+            <a class="scroll-to" href="{% url 'home' %}#{{ s.key }}">
+                <span>{{ s.nav_label|default:s.get_key_display }}</span> <i class="{{ s.nav_icon|default:'las la-circle' }}"></i>
+            </a>
+        </li>
+        {% endfor %}
+    </ul>
+
+    {% include "partials/_left_sidebar.html" %}
+
+    <main class="drake-main">
+        <div id="smooth-wrapper">
+            <div id="smooth-content">
+
+                {% include "partials/_left_sidebar.html" %}
+
+                {% block content %}{% endblock %}
+
+            </div>
+        </div>
+    </main>
+
+    <script src="{% asset 'js/jquery.js' %}"></script>
+    <script src="{% asset 'js/bootstrap.bundle.min.js' %}"></script>
+    <script src="{% asset 'js/owl.carousel.js' %}"></script>
+    <script src="{% asset 'js/lightbox.min.js' %}"></script>
+    <script src="{% asset 'js/main.js' %}"></script>
+    <script src="{% asset 'js/ajax-form.js' %}"></script>
+    <script src="{% asset 'js/color.js' %}"></script>
+    {% block extra_js %}{% endblock %}
+</body>
+
+</html>

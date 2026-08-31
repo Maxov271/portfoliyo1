@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}{{ blog.title }} — {{ site.brand_name }}{% endblock %}
+{% block meta_description %}{{ blog.description|default:blog.content|truncatewords:25 }}{% endblock %}
+{% block body_class %}inner-page{% endblock %}
+
+{% block content %}
+<section class="breadcrumb-area">
+    <div class="custom-container">
+        <div class="breadcrumb-content">
+            <h1>{{ blog.title|truncatewords:8 }}</h1>
+            <ul class="breadcrumbs">
+                <li><a href="{% url 'home' %}">Bosh sahifa</a></li>
+                <li><a href="{% url 'blog:list' %}">Blog</a></li>
+                <li>{{ blog.title|truncatewords:4 }}</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<section class="page-section">
+    <div class="custom-container inner-page-wrap">
+        <a class="breadcrumb-link" href="{% url 'blog:list' %}">&larr; Barcha maqolalar</a>
+
+        <div class="card-meta" style="display:flex;gap:20px;margin-bottom:26px;font-size:13px;color:#888;text-transform:uppercase;">
+            <span>{% if blog.type %}{{ blog.type.name }}{% endif %}</span>
+            <span>{{ blog.created_at|date:"d.m.Y" }}</span>
+            <span>{{ blog.views }} ko'rishlar</span>
+        </div>
+
+        {% if blog.image %}
+        <img class="detail-cover" src="{{ blog.image.url }}" alt="{{ blog.title }}">
+        {% endif %}
+
+        <div class="prose">{{ blog.content }}</div>
+    </div>
+</section>
+{% endblock %}

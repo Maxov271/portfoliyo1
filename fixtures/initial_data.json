@@ -1,0 +1,21 @@
+[
+  {
+    "model": "main_info.maininfo",
+    "pk": 1,
+    "fields": {
+      "name": "Murodbek Rashidov",
+      "photo": "main/photo_2026-08-22_23-34-15.jpg",
+      "text": "Men Murodbek Rashidov \u2014 Full Stack Python dasturchisi va Cybersecurity (kiberxavfsizlik) yo'nalishiga qiziquvchiman. Python, Django, SQL, HTML, CSS va JavaScript yordamida zamonaviy web ilovalar, REST API, Telegram botlar va xavfsiz backend tizimlar yarataman. Shuningdek, qiziqan narsalarimni qanday ishlashini bilish uchun buzib turaman"
+    }
+  },
+  {"model": "career.career", "pk": 2, "fields": {"name": "https://carville.uz", "logo": "", "order": 2, "created_at": "2026-03-11"}},
+  {"model": "career.career", "pk": 3, "fields": {"name": "https://www.it-park.uz/", "logo": "career/logos/a5aeb2cfdddcd058c02ad5458d3fd148.webp", "order": 3, "created_at": "2026-03-11"}},
+  {"model": "career.career", "pk": 5, "fields": {"name": "https://devops-itcenter.uz", "logo": "career/logos/LOGO_DevOps_IT_Center-07_xoYqn9k.png", "order": 5, "created_at": "2026-03-11"}},
+  {"model": "career.career", "pk": 6, "fields": {"name": "https://21-school.uz/", "logo": "", "order": 6, "created_at": "2026-03-11"}},
+  {"model": "career.career", "pk": 7, "fields": {"name": "https://najottalim.uz/", "logo": "", "order": 7, "created_at": "2026-03-11"}},
+  {"model": "social_links.sociallink", "pk": 1, "fields": {"app": "telegram", "url": "https://t.me/Rash1d0v", "order": 1}},
+  {"model": "social_links.sociallink", "pk": 2, "fields": {"app": "instagram", "url": "https://instagram.com/muradbek_uz", "order": 2}},
+  {"model": "social_links.sociallink", "pk": 3, "fields": {"app": "github", "url": "https://github.com/muradbekk", "order": 3}},
+  {"model": "social_links.sociallink", "pk": 4, "fields": {"app": "youtube", "url": "https://www.youtube.com/@murodbekrashidov", "order": 4}},
+  {"model": "social_links.sociallink", "pk": 5, "fields": {"app": "linkedin", "url": "https://www.linkedin.com/in/murodbek-rashidov/", "order": 5}}
+]
