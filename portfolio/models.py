@@ -102,6 +102,7 @@ class Section(models.Model):
     SERVICES = "services"
     SKILLS = "skills"
     PORTFOLIO = "portfolio"
+    BLOG = "blog"
     TESTIMONIAL = "testimonial"
     PRICING = "pricing"
     CONTACT = "contact"
@@ -113,10 +114,15 @@ class Section(models.Model):
         (SERVICES, "Xizmatlar"),
         (SKILLS, "Ko'nikmalar"),
         (PORTFOLIO, "Portfolio"),
+        (BLOG, "Blog"),
         (TESTIMONIAL, "Fikrlar"),
         (PRICING, "Narxlar"),
         (CONTACT, "Aloqa"),
     ]
+
+    # Menyu bosilganda bir sahifadagi bo'limga emas, alohida sahifaga
+    # o'tadigan bo'limlar (scroll emas, oddiy havola).
+    PAGE_SECTIONS = {BLOG}
 
     key = models.CharField("Bo'lim", max_length=20, choices=KEY_CHOICES, unique=True)
     eyebrow = models.CharField("Kichik sarlavha (eyebrow)", max_length=80, blank=True)
@@ -150,6 +156,11 @@ class Section(models.Model):
 
     def __str__(self):
         return self.get_key_display()
+
+    @property
+    def is_page_link(self):
+        """True — menyu elementi alohida sahifaga o'tadi (scroll emas)."""
+        return self.key in self.PAGE_SECTIONS
 
 
 # ---------------------------------------------------------------------------

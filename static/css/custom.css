@@ -148,6 +148,11 @@ body { overflow-x: hidden; overflow-y: visible; }
 }
 .inner-page .breadcrumb-area { padding: 44px 0 40px; }
 
+/* Mobilda sozlama tugmasi (fixed) breadcrumb sarlavhasini yopib qo'ymasin */
+@media (max-width: 767px) {
+    .inner-page .breadcrumb-area .breadcrumb-content { padding-left: 46px; }
+}
+
 .breadcrumb-area .breadcrumb-content .breadcrumbs li:not(:last-child)::after {
     content: '/';
     margin-left: 10px;
@@ -277,4 +282,207 @@ body { overflow-x: hidden; overflow-y: visible; }
 
 @media (max-width: 767px) {
     .card-grid { grid-template-columns: 1fr; }
+}
+
+/* ================================================================== */
+/*  BLOG                                                                */
+/* ================================================================== */
+
+/* ---- Bosh sahifadagi «Blog» bo'limi ---- */
+.blog-area { padding-top: 90px; padding-bottom: 90px; }
+.home-blog-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 26px;
+    margin-bottom: 45px;
+}
+.home-blog-item {
+    border: 1px solid #565656;
+    border-radius: 18px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: .3s;
+}
+.home-blog-item:hover { border-color: var(--primary_color); }
+.home-blog-item .thumb {
+    display: block;
+    height: 150px;
+    overflow: hidden;
+    background: #262626;
+}
+.home-blog-item .thumb img { width: 100%; height: 100%; object-fit: cover; transition: .4s; }
+.home-blog-item:hover .thumb img { transform: scale(1.05); }
+.home-blog-item .thumb .ph {
+    display: flex; align-items: center; justify-content: center;
+    width: 100%; height: 100%; color: #4a4a4a; font-size: 34px;
+}
+.home-blog-item .body { padding: 20px; display: flex; flex-direction: column; flex: 1; }
+.home-blog-item .post-meta {
+    display: flex; gap: 14px; flex-wrap: wrap;
+    font-size: 11px; text-transform: uppercase; letter-spacing: .3px;
+    color: #8a8a8a; margin-bottom: 10px;
+}
+.home-blog-item .post-meta span:first-child { color: var(--primary_color); }
+.home-blog-item h2 { font-size: 17px; font-weight: 400; line-height: 1.35; margin: 0 0 8px; }
+.home-blog-item h2 a { color: #fff; transition: .3s; }
+.home-blog-item:hover h2 a { color: var(--primary_color); }
+.home-blog-item .body p { font-size: 13px; color: #999; margin: 0 0 14px; line-height: 1.6; }
+.home-blog-item .more {
+    margin-top: auto;
+    font-size: 12px; text-transform: uppercase; letter-spacing: .4px;
+    color: #fff; display: inline-flex; align-items: center; gap: 6px; transition: .3s;
+}
+.home-blog-item .more:hover { color: var(--primary_color); gap: 10px; }
+
+/* ---- Blog ro'yxat / batafsil sahifalari ---- */
+.inner-page .blog-content-area,
+.inner-page .blog-details-area { padding-top: 50px; padding-bottom: 90px; }
+
+.blog-content-area .blog-items { padding-right: 0; }
+
+.blog-result-info {
+    font-size: 14px; color: #bbb; margin-bottom: 34px;
+    padding-bottom: 18px; border-bottom: 1px solid #333;
+}
+.blog-result-info b { color: #fff; }
+.blog-result-reset { color: var(--primary_color); margin-left: 10px; }
+
+.blog-item .blog-thumbnail {
+    display: block; border-radius: 14px; overflow: hidden; height: 340px;
+}
+.blog-item .blog-thumbnail img { height: 100%; object-fit: cover; transition: .5s; }
+.blog-item:hover .blog-thumbnail img { transform: scale(1.04); }
+.blog-item .meta li i { color: var(--primary_color); }
+.blog-item .blog-item-content h1 { font-size: 25px; }
+.blog-item p { color: #a7a7a7; }
+.blog-item + .blog-item { border-top: 1px solid #2c2c2c; padding-top: 40px; }
+
+/* Yon panel (sidebar) */
+.blog-sidebar { position: sticky; top: 40px; }
+.blog-sidebar .blog-sidebar-item { padding: 28px; background: #232323; border-radius: 14px; }
+.blog-sidebar .blog-sidebar-item h3 { font-size: 17px; margin-bottom: 22px; }
+.blog-sidebar .blog-sidebar-item h3::before { display: none; }
+.blog-sidebar .blog-sidebar-item ul li { border-color: #383838; }
+.blog-sidebar .search-form input { background: #232323; }
+.blog-recent .recent-post {
+    display: flex; gap: 14px; align-items: center;
+    padding: 12px 0; border-bottom: 1px solid #383838;
+}
+.blog-recent .recent-post:first-child { padding-top: 0; }
+.blog-recent .recent-post:last-child { border-bottom: none; padding-bottom: 0; }
+.blog-recent .recent-post .thumb {
+    flex: none; width: 58px; height: 58px; border-radius: 10px; overflow: hidden;
+}
+.blog-recent .recent-post .thumb img { width: 100%; height: 100%; object-fit: cover; }
+.blog-recent .recent-post > div { display: flex; flex-direction: column; gap: 4px; }
+.blog-recent .recent-post > div a { color: #ddd; font-size: 13.5px; line-height: 1.4; font-weight: 400; }
+.blog-recent .recent-post > div a:hover { color: var(--primary_color); }
+.blog-recent .recent-post .date { font-size: 11px; color: #777; text-transform: uppercase; }
+
+/* Batafsil sahifa */
+.blog-details-area .blog-details-content .meta {
+    display: flex; flex-wrap: wrap; gap: 26px; margin-bottom: 26px;
+    font-size: 13px; text-transform: uppercase; letter-spacing: .3px; color: #9a9a9a;
+}
+.blog-details-area .blog-details-content .meta li { display: flex; align-items: center; gap: 7px; }
+.blog-details-area .blog-details-content .meta li i { color: var(--primary_color); font-size: 15px; }
+.blog-details-area .blog-details-content .meta a { color: #9a9a9a; }
+.blog-details-area .blog-details-content .meta a:hover { color: #fff; }
+
+.blog-details-cover {
+    width: 100%; max-height: 460px; object-fit: cover;
+    border-radius: 18px; margin-bottom: 36px;
+}
+
+/* Markdown kontent */
+.article-body { color: #cfcfcf; font-size: 16px; line-height: 1.85; }
+.article-body > *:first-child { margin-top: 0; }
+.article-body p { margin: 0 0 20px; }
+.article-body h2, .article-body h3, .article-body h4 {
+    color: #fff; font-weight: 500; line-height: 1.3;
+    margin: 40px 0 16px;
+}
+.article-body h2 { font-size: 26px; }
+.article-body h3 { font-size: 21px; }
+.article-body h4 { font-size: 18px; }
+.article-body a { color: var(--primary_color); text-decoration: underline; text-underline-offset: 3px; }
+.article-body strong { color: #fff; }
+.article-body ul, .article-body ol { margin: 0 0 20px; padding-left: 22px; }
+.article-body li { margin-bottom: 8px; }
+.article-body ul li { list-style: none; position: relative; }
+.article-body ul li::before {
+    content: ''; position: absolute; left: -18px; top: 12px;
+    width: 8px; height: 2px; background: var(--primary_color);
+}
+.article-body blockquote {
+    margin: 0 0 24px; padding: 4px 0 4px 22px;
+    border-left: 3px solid var(--primary_color);
+    color: #fff; font-size: 18px; font-style: italic;
+}
+.article-body code {
+    background: #2a2a2a; color: #e8e8e8;
+    padding: 2px 7px; border-radius: 5px; font-size: 0.88em;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+.article-body pre {
+    background: #1a1a1a; border: 1px solid #333; border-radius: 12px;
+    padding: 20px; overflow-x: auto; margin: 0 0 24px;
+}
+.article-body pre code { background: none; padding: 0; font-size: 13.5px; line-height: 1.7; }
+.article-body img { border-radius: 12px; margin: 8px 0 24px; }
+.article-body hr { border: none; border-top: 1px solid #333; margin: 36px 0; }
+.article-body table { width: 100%; border-collapse: collapse; margin: 0 0 24px; font-size: 14px; }
+.article-body th, .article-body td { border: 1px solid #333; padding: 10px 14px; text-align: left; }
+.article-body th { background: #262626; color: #fff; }
+
+/* Footer: teglar + ulashish */
+.blog-details-footer {
+    display: flex; flex-wrap: wrap; gap: 20px; align-items: center;
+    justify-content: space-between;
+    margin: 40px 0; padding: 24px 0; border-top: 1px solid #333; border-bottom: 1px solid #333;
+}
+.blog-details-footer .tags { display: flex; gap: 10px; flex-wrap: wrap; margin: 0; }
+.blog-details-footer .tags li a {
+    display: block; border: 1px solid #565656; color: #cfcfcf;
+    font-size: 13px; padding: 6px 16px; border-radius: 30px; transition: .3s;
+}
+.blog-details-footer .tags li a:hover { background: var(--primary_color); border-color: var(--primary_color); color: #000; }
+.blog-details-footer .share { display: flex; align-items: center; gap: 12px; font-size: 13px; color: #999; }
+.blog-details-footer .share a {
+    width: 38px; height: 38px; border-radius: 50%; border: 1px solid #565656;
+    display: flex; align-items: center; justify-content: center; color: #cfcfcf; transition: .3s;
+}
+.blog-details-footer .share a:hover { border-color: var(--primary_color); color: var(--primary_color); }
+
+/* Oldingi / keyingi */
+.post-nav { display: flex; gap: 20px; justify-content: space-between; margin: 40px 0; }
+.post-nav a {
+    flex: 1; max-width: 48%; border: 1px solid #383838; border-radius: 14px;
+    padding: 18px 22px; transition: .3s;
+}
+.post-nav a:hover { border-color: var(--primary_color); }
+.post-nav a.next { text-align: right; margin-left: auto; }
+.post-nav a span { font-size: 12px; text-transform: uppercase; color: var(--primary_color); display: block; margin-bottom: 6px; }
+.post-nav a b { color: #fff; font-weight: 400; font-size: 15px; line-height: 1.4; display: block; }
+
+.related-posts { margin-top: 50px; }
+.related-posts h3 { color: #fff; font-size: 22px; font-weight: 400; margin-bottom: 26px; }
+.related-posts .home-blog-grid { grid-template-columns: repeat(3, 1fr); margin-bottom: 0; }
+
+@media (max-width: 991px) {
+    .home-blog-grid,
+    .related-posts .home-blog-grid { grid-template-columns: 1fr 1fr; }
+    .blog-sidebar { position: static; margin-top: 50px; }
+    .blog-content-area .row > [class*="col-lg"],
+    .blog-details-area .row > [class*="col-lg"] { width: 100%; max-width: 100%; flex: 0 0 100%; }
+}
+@media (max-width: 640px) {
+    .home-blog-grid,
+    .related-posts .home-blog-grid { grid-template-columns: 1fr; }
+    .blog-item .blog-thumbnail { height: 220px; }
+    .blog-item .meta { gap: 24px; flex-wrap: wrap; row-gap: 6px; }
+    .post-nav { flex-direction: column; }
+    .post-nav a, .post-nav a.next { max-width: 100%; text-align: left; }
+    .blog-details-footer { flex-direction: column; align-items: flex-start; }
 }

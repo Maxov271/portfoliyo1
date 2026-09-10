@@ -205,6 +205,52 @@
 {% endwith %}
 
 
+{% with s=sections.blog %}
+{% if s.is_visible and blogs %}
+<section class="blog-area page-section scroll-to-page" id="blog">
+    <div class="custom-container">
+        <div class="blog-content content-width">
+            <div class="section-header">
+                <h4 class="subtitle scroll-animation" data-animation="fade_from_bottom">
+                    <i class="{{ s.eyebrow_icon|default:'las la-feather-alt' }}"></i> {{ s.eyebrow|default:"Blog" }}
+                </h4>
+                <h1 class="scroll-animation" data-animation="fade_from_bottom">{{ s.title|safe }}{% if s.title_highlight %} <span>{{ s.title_highlight }}</span>{% endif %}</h1>
+            </div>
+            {% if s.lead %}<p class="scroll-animation" data-animation="fade_from_bottom">{{ s.lead }}</p>{% endif %}
+
+            <div class="home-blog-grid scroll-animation" data-animation="fade_from_bottom">
+                {% for post in blogs %}
+                <article class="home-blog-item">
+                    <a href="{{ post.get_absolute_url }}" class="thumb">
+                        {% if post.image %}
+                        <img src="{{ post.image.url }}" alt="{{ post.title }}">
+                        {% else %}
+                        <span class="ph"><i class="las la-feather-alt"></i></span>
+                        {% endif %}
+                    </a>
+                    <div class="body">
+                        <div class="post-meta">
+                            {% if post.type %}<span>{{ post.type.name }}</span>{% endif %}
+                            <span>{{ post.created_at|date:"d.m.Y" }}</span>
+                        </div>
+                        <h2><a href="{{ post.get_absolute_url }}">{{ post.title }}</a></h2>
+                        <p>{{ post.excerpt|truncatewords:14 }}</p>
+                        <a href="{{ post.get_absolute_url }}" class="more">O'qish <i class="las la-arrow-right"></i></a>
+                    </div>
+                </article>
+                {% endfor %}
+            </div>
+
+            <a href="{% url 'blog:list' %}" class="theme-btn scroll-animation" data-animation="fade_from_bottom" style="margin-top: 10px;">
+                <i class="las la-feather-alt"></i> Barcha maqolalar
+            </a>
+        </div>
+    </div>
+</section>
+{% endif %}
+{% endwith %}
+
+
 {% with s=sections.testimonial %}
 {% if s.is_visible and testimonials or careers %}
 <section class="testimonial-area page-section scroll-to-page" id="testimonial">

@@ -1,7 +1,8 @@
 {% extends "base.html" %}
 {% load static %}
 
-{% block title %}Blog — {{ site.brand_name }}{% endblock %}
+{% block title %}{% if sections.blog.eyebrow %}{{ sections.blog.nav_label|default:"Blog" }}{% else %}Blog{% endif %} — {{ site.brand_name }}{% endblock %}
+{% block meta_description %}{{ sections.blog.lead|default:"Murodbek Rashidov blogi — dasturlash, backend va kiberxavfsizlik haqida maqolalar." }}{% endblock %}
 {% block body_class %}inner-page{% endblock %}
 
 {% block content %}
@@ -10,66 +11,110 @@
         <div class="breadcrumb-content">
             <h1>Blog</h1>
             <ul class="breadcrumbs">
-                <li><a href="{% url 'home' %}">Bosh sahifa</a></li>
+                <li><a href="{% url 'home' %}"><i class="las la-home"></i> Bosh sahifa</a></li>
                 <li>Blog</li>
             </ul>
         </div>
     </div>
 </section>
 
-<section class="page-section">
-    <div class="custom-container inner-page-wrap">
+<section class="blog-content-area">
+    <div class="custom-container">
+        <div class="row">
+            <div class="col-lg-8">
+                <div class="blog-items">
 
-        <form class="filter-bar" method="get">
-            <input class="search-input" type="text" name="q" value="{{ query }}"
-                   placeholder="Maqola nomi yoki matni bo'yicha qidirish...">
-            {% if current_type %}<input type="hidden" name="type" value="{{ current_type }}">{% endif %}
-            <button class="btn btn-primary" type="submit"><i class="las la-search"></i> Qidirish</button>
-        </form>
+                    {% if query or current_type %}
+                    <p class="blog-result-info">
+                        {% if query %}<b>«{{ query }}»</b> bo'yicha {% endif %}
+                        {% if current_type %}<b>{% for t in types %}{% if t.slug == current_type %}{{ t.name }}{% endif %}{% endfor %}</b> turkumida {% endif %}
+                        {{ total_count }} ta maqola
+                        <a href="{% url 'blog:list' %}" class="blog-result-reset">tozalash &times;</a>
+                    </p>
+                    {% endif %}
 
-        {% if types %}
-        <div class="chip-row">
-            <a class="chip {% if not current_type %}active{% endif %}" href="?{% if query %}q={{ query|urlencode }}{% endif %}">Barchasi</a>
-            {% for t in types %}
-            <a class="chip {% if current_type == t.slug %}active{% endif %}"
-               href="?type={{ t.slug }}{% if query %}&q={{ query|urlencode }}{% endif %}">{{ t.name }}</a>
-            {% endfor %}
-        </div>
-        {% endif %}
-
-        {% if blogs %}
-        <div class="card-grid">
-            {% for post in blogs %}
-            <a class="mini-card" href="{% url 'blog:detail' post.slug %}">
-                {% if post.image %}
-                <div class="thumb"><img src="{{ post.image.url }}" alt="{{ post.title }}"></div>
-                {% endif %}
-                <div class="body">
-                    <h3>{{ post.title }}</h3>
-                    <p>{{ post.description|default:post.content|truncatewords:18 }}</p>
-                    <div class="card-meta">
-                        <span>{% if post.type %}{{ post.type.name }}{% endif %}</span>
-                        <span>{{ post.created_at|date:"d.m.Y" }}</span>
+                    {% for post in blogs %}
+                    <article class="blog-item">
+                        {% if post.image %}
+                        <a href="{{ post.get_absolute_url }}" class="blog-thumbnail">
+                            <img src="{{ post.image.url }}" alt="{{ post.title }}">
+                        </a>
+                        {% endif %}
+                        <ul class="meta">
+                            <li><a href="{{ post.get_absolute_url }}"><i class="las la-calendar"></i> {{ post.created_at|date:"d M, Y" }}</a></li>
+                            {% if post.type %}<li><a href="?type={{ post.type.slug }}"><i class="las la-folder"></i> {{ post.type.name }}</a></li>{% endif %}
+                            <li><a href="{{ post.get_absolute_url }}"><i class="las la-clock"></i> {{ post.reading_time }} daq. o'qish</a></li>
+                        </ul>
+                        <div class="blog-item-content">
+                            <h1><a href="{{ post.get_absolute_url }}">{{ post.title }}</a></h1>
+                            <p>{{ post.excerpt|truncatewords:32 }}</p>
+                            <a href="{{ post.get_absolute_url }}" class="read-more-btn">Batafsil o'qish</a>
+                        </div>
+                    </article>
+                    {% empty %}
+                    <div class="empty-state">
+                        {% if query or current_type %}
+                        So'rov bo'yicha maqola topilmadi. <a href="{% url 'blog:list' %}">Barcha maqolalar</a>
+                        {% else %}
+                        Hozircha maqola qo'shilmagan.
+                        {% endif %}
                     </div>
-                </div>
-            </a>
-            {% endfor %}
-        </div>
+                    {% endfor %}
 
-        {% if is_paginated %}
-        <div class="pagination">
-            {% if page_obj.has_previous %}
-            <a href="?page={{ page_obj.previous_page_number }}{% if query %}&q={{ query|urlencode }}{% endif %}{% if current_type %}&type={{ current_type }}{% endif %}">&larr; Oldingi</a>
-            {% endif %}
-            <span class="current">{{ page_obj.number }} / {{ page_obj.paginator.num_pages }}</span>
-            {% if page_obj.has_next %}
-            <a href="?page={{ page_obj.next_page_number }}{% if query %}&q={{ query|urlencode }}{% endif %}{% if current_type %}&type={{ current_type }}{% endif %}">Keyingi &rarr;</a>
-            {% endif %}
+                    {% if is_paginated %}
+                    <div class="pagination">
+                        {% if page_obj.has_previous %}
+                        <a href="?page={{ page_obj.previous_page_number }}{% if query %}&q={{ query|urlencode }}{% endif %}{% if current_type %}&type={{ current_type }}{% endif %}">&larr; Oldingi</a>
+                        {% endif %}
+                        <span class="current">{{ page_obj.number }} / {{ page_obj.paginator.num_pages }}</span>
+                        {% if page_obj.has_next %}
+                        <a href="?page={{ page_obj.next_page_number }}{% if query %}&q={{ query|urlencode }}{% endif %}{% if current_type %}&type={{ current_type }}{% endif %}">Keyingi &rarr;</a>
+                        {% endif %}
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+
+            <div class="col-lg-4">
+                <aside class="blog-sidebar">
+                    <div class="blog-sidebar-item blog-sidebar-search">
+                        <form class="search-form" method="get" action="{% url 'blog:list' %}">
+                            <input type="text" name="q" value="{{ query }}" placeholder="Qidirish...">
+                            <button type="submit"><i class="las la-search"></i></button>
+                        </form>
+                    </div>
+
+                    {% if types %}
+                    <div class="blog-sidebar-item">
+                        <h3>Turkumlar</h3>
+                        <ul>
+                            <li><a href="{% url 'blog:list' %}" {% if not current_type %}style="color:var(--primary_color)"{% endif %}>Barchasi</a></li>
+                            {% for t in types %}
+                            <li><a href="?type={{ t.slug }}" {% if current_type == t.slug %}style="color:var(--primary_color)"{% endif %}>{{ t.name }} <span style="opacity:.5">({{ t.n }})</span></a></li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                    {% endif %}
+
+                    {% if recent_posts %}
+                    <div class="blog-sidebar-item blog-recent">
+                        <h3>So'nggi maqolalar</h3>
+                        <ul>
+                            {% for post in recent_posts %}
+                            <li class="recent-post">
+                                {% if post.image %}<a href="{{ post.get_absolute_url }}" class="thumb"><img src="{{ post.image.url }}" alt=""></a>{% endif %}
+                                <div>
+                                    <a href="{{ post.get_absolute_url }}">{{ post.title|truncatewords:8 }}</a>
+                                    <span class="date">{{ post.created_at|date:"d.m.Y" }}</span>
+                                </div>
+                            </li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                    {% endif %}
+                </aside>
+            </div>
         </div>
-        {% endif %}
-        {% else %}
-        <div class="empty-state">Hech qanday maqola topilmadi.</div>
-        {% endif %}
     </div>
 </section>
 {% endblock %}

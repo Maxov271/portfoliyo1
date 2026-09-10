@@ -101,6 +101,10 @@ class Command(BaseCommand):
             ("portfolio", "Portfolio", "las la-grip-vertical",
              "Tanlangan <span>loyihalar</span>", "",
              "", "Portfolio", "las la-grip-vertical", 6),
+            ("blog", "Blog", "las la-feather-alt",
+             "So'nggi <span>maqolalar</span>", "",
+             "Dasturlash, backend va kiberxavfsizlik bo'yicha eslatma va tajribalarim.",
+             "Blog", "las la-feather-alt", 6),
             ("testimonial", "Fikrlar", "lar la-comment",
              "Ular bilan <span>ishlaganman</span>", "",
              "Ishlagan va hamkorlik qilgan joylarim", "Fikrlar", "lar la-comment", 7),
@@ -122,7 +126,7 @@ class Command(BaseCommand):
                     nav_icon=nav_icon, order=order,
                 ),
             )
-        self.stdout.write("  · Bo'limlar (9 ta)")
+        self.stdout.write("  · Bo'limlar (10 ta)")
 
     # ------------------------------------------------------------------
     def hero_stats(self):
@@ -279,26 +283,48 @@ class Command(BaseCommand):
         if Blog.objects.exists():
             return
         bt = BlogType.objects.get_or_create(name="Backend")[0]
-        BlogType.objects.get_or_create(name="Kiberxavfsizlik")
+        sec = BlogType.objects.get_or_create(name="Kiberxavfsizlik")[0]
+
         Blog.objects.create(
             title="Django loyihasini to'liq admin paneldan boshqarish",
             type=bt,
             description="Sayt kontentini kod tegmasdan tahrirlash uchun modellar, "
                         "singleton sozlamalar va kontekst protsessorlar.",
-            content="Ushbu portfolio saytining o'zi shu yondashuvda qurilgan. "
-                    "Har bir bo'lim (Section) modeli sarlavha, matn va ko'rinishni "
-                    "boshqaradi; SiteSettings esa brend, ranglar va SEO ma'lumotlarini "
-                    "saqlaydi. Natijada mijoz hech qanday HTML bilan ishlamasdan "
-                    "butun saytni yangilay oladi.",
+            content=(
+                "Ushbu portfolio saytining o'zi shu yondashuvda qurilgan — mijoz "
+                "hech qanday HTML bilan ishlamasdan butun saytni yangilay oladi.\n\n"
+                "## Asosiy g'oya\n\n"
+                "Har bir sahifa bo'limi (`Section`) modeli **sarlavha**, **matn** va "
+                "**ko'rinish**ni boshqaradi. `SiteSettings` esa brend, ranglar va SEO "
+                "ma'lumotlarini saqlaydi.\n\n"
+                "## Nima yutuq beradi\n\n"
+                "- Kontent va kod bir-biridan ajratiladi\n"
+                "- Har qanday matnni admin panel orqali o'zgartirish mumkin\n"
+                "- Yangi bo'lim qo'shish uchun deploy shart emas\n\n"
+                "> Kod — bir marta yoziladi, kontent — har kuni o'zgaradi."
+            ),
         )
         Blog.objects.create(
             title="REST API xavfsizligi: 7 ta amaliy qoida",
-            type=BlogType.objects.get(name="Kiberxavfsizlik"),
+            type=sec,
             description="Autentifikatsiya, rate-limiting, CORS, validatsiya va "
                         "boshqa muhim nuqtalar.",
-            content="API yozganda eng ko'p uchraydigan xatolar: ochiq endpointlar, "
-                    "throttling yo'qligi, xato xabarlarida ortiqcha ma'lumot, "
-                    "IDOR zaifliklari. Har birini Django/DRF vositalari bilan "
-                    "qanday yopish mumkinligini ko'rib chiqamiz.",
+            content=(
+                "API yozganda eng ko'p uchraydigan xatolar va ularni Django/DRF "
+                "vositalari bilan qanday yopish mumkinligini ko'rib chiqamiz.\n\n"
+                "1. **Autentifikatsiya** — har bir yopiq endpoint `IsAuthenticated` "
+                "bilan himoyalansin\n"
+                "2. **Throttling** — `DEFAULT_THROTTLE_RATES` orqali so'rovlar cheklanadi\n"
+                "3. **Validatsiya** — serializer darajasida qat'iy tekshiruv\n"
+                "4. **IDOR** — obyektni foydalanuvchiga tegishliligini tekshirish\n"
+                "5. **Xato xabarlari** — `DEBUG=False`, stack-trace ko'rsatilmasin\n"
+                "6. **CORS** — faqat kerakli domenlarga ruxsat\n"
+                "7. **HTTPS** — `SECURE_SSL_REDIRECT` va HSTS\n\n"
+                "```python\n"
+                "REST_FRAMEWORK = {\n"
+                "    'DEFAULT_THROTTLE_RATES': {'anon': '30/min', 'user': '120/min'},\n"
+                "}\n"
+                "```\n"
+            ),
         )
         self.stdout.write("  · Blog postlari (2 ta)")

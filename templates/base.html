@@ -89,9 +89,15 @@
     <ul class="menu scroll-nav d-flex">
         {% for s in nav_sections %}
         <li>
+            {% if s.is_page_link %}
+            <a href="{% url 'blog:list' %}">
+                <span>{{ s.nav_label|default:s.get_key_display }}</span> <i class="{{ s.nav_icon|default:'las la-circle' }}"></i>
+            </a>
+            {% else %}
             <a class="scroll-to" href="{% url 'home' %}#{{ s.key }}">
                 <span>{{ s.nav_label|default:s.get_key_display }}</span> <i class="{{ s.nav_icon|default:'las la-circle' }}"></i>
             </a>
+            {% endif %}
         </li>
         {% endfor %}
     </ul>

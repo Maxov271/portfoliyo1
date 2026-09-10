@@ -11,7 +11,6 @@ from social_links.models import SocialLink
 from projects.models import Project
 from blog.models import Blog
 from portfolio.models import (
-    Section,
     HeroStat,
     ResumeItem,
     Service,
@@ -31,7 +30,6 @@ class HomeView(TemplateView):
         context = super().get_context_data(**kwargs)
         context["main_info"] = MainInfo.objects.first()
         context["careers"] = Career.objects.all()
-        context["sections"] = {s.key: s for s in Section.objects.all()}
         context["hero_stats"] = HeroStat.objects.filter(is_visible=True)[:2]
         context["resume_items"] = (
             ResumeItem.objects.filter(is_visible=True).prefetch_related("lines")
@@ -46,9 +44,10 @@ class HomeView(TemplateView):
             Project.objects.filter(is_published=True, is_featured=True)
             .prefetch_related("tech")[:6]
         )
-        context["blogs"] = (
-            Blog.objects.filter(is_published=True).select_related("type")[:3]
-        )
+        blogs = Blog.objects.filter(is_published=True, is_featured=True).select_related("type")
+        if not blogs:
+            blogs = Blog.objects.filter(is_published=True).select_related("type")
+        context["blogs"] = blogs[:3]
         return context
 
 

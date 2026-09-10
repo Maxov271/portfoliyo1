@@ -39,8 +39,8 @@ $(function() {
         if (windscroll >= 0) {
             $('.page-section').each(function(i) {
                 if ($(this).position().top <= windscroll - -1) {
-                    $('.scroll-nav .scroll-to.active').removeClass('active');
-                    $('.scroll-nav .scroll-to').eq(i).addClass('active');
+                    $('.scroll-nav li a.active').removeClass('active');
+                    $('.scroll-nav li a').eq(i).addClass('active');
                     $('.scroll-nav-responsive a.active').removeClass('active');
                     $('.scroll-nav-responsive a').eq(i).addClass('active');
                 }
@@ -48,8 +48,8 @@ $(function() {
 
         } else {
 
-            $('.scroll-nav .scroll-to.active').removeClass('active');
-            $('.scroll-nav .scroll-to:first').addClass('active');
+            $('.scroll-nav li a.active').removeClass('active');
+            $('.scroll-nav li a:first').addClass('active');
             $('.scroll-nav-responsive a.active').removeClass('active');
             $('.scroll-nav-responsive a:first').addClass('active');
         }
@@ -60,16 +60,16 @@ $(function() {
                 var wscrolldecress = windscroll + 1;
                 // console.log(wscrolldecress);
                 if ($(this).position().top <= wscrolldecress - 0) {
-                    $('.scroll-nav .scroll-to.active').removeClass('active');
-                    $('.scroll-nav .scroll-to').eq(i).addClass('active');
+                    $('.scroll-nav li a.active').removeClass('active');
+                    $('.scroll-nav li a').eq(i).addClass('active');
                     $('.scroll-nav-responsive a.active').removeClass('active');
                     $('.scroll-nav-responsive a').eq(i).addClass('active');
                 }
             });
 
         } else {
-            $('.scroll-nav .scroll-to.active').removeClass('active');
-            $('.scroll-nav .scroll-to:first').addClass('active');
+            $('.scroll-nav li a.active').removeClass('active');
+            $('.scroll-nav li a:first').addClass('active');
             $('.scroll-nav-responsive a.active').removeClass('active');
             $('.scroll-nav-responsive a:first').addClass('active');
         }

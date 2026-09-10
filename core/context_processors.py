@@ -12,7 +12,6 @@ def site_context(request):
         "site": SiteSettings.load(),
         "social_links": SocialLink.objects.all(),
         "footer_social_links": SocialLink.objects.all(),
-        "nav_sections": [
-            s for s in sections if s.is_visible and s.show_in_nav
-        ],
+        "sections": {s.key: s for s in sections},
+        "nav_sections": [s for s in sections if s.is_visible and s.show_in_nav],
     }
