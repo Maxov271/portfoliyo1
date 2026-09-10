@@ -15,7 +15,7 @@
                 <h1 class="scroll-animation" data-animation="fade_from_bottom">{{ s.title|safe }}{% if s.title_highlight %} <span>{{ s.title_highlight }}</span>{% endif %}</h1>
             </div>
             {% if s.lead %}<p class="scroll-animation" data-animation="fade_from_bottom">{{ s.lead }}</p>{% endif %}
-            <a href="#portfolio" class="go-to-project-btn scroll-to scroll-animation" data-animation="rotate_up">
+            <a href="{% if projects %}#portfolio{% elif blogs %}#blog{% else %}#about{% endif %}" class="go-to-project-btn scroll-to scroll-animation" data-animation="rotate_up">
                 <img src="{% static 'images/round-text.png' %}" alt="">
                 <i class="las la-arrow-down"></i>
             </a>
